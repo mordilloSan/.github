@@ -15,16 +15,23 @@ build and test it.
 
 ## Pull requests
 
-- Branch from `main` and open the pull request against `main`. Keep each pull
-  request to one change.
+- Give each pull request a branch of its own, started from the latest
+  `dev/vX.Y.Z`, or from `main` when no `dev/vX.Y.Z` is open.
+  `git ls-remote --heads --sort=-version:refname origin 'dev/v*'` lists them,
+  newest first. Keep each pull request to one change.
+- Open the pull request against that `dev/vX.Y.Z`. A branch started from
+  `main` opens against `main`, and the maintainer then creates a `dev/vX.Y.Z`
+  and moves the pull request onto it. Nothing merges into `main` except the
+  release.
+- The maintainer creates the `dev/vX.Y.Z` branches and cuts the releases with
+  [gh-release-flow](https://github.com/mordilloSan/gh-release-flow). Only the
+  maintainer opens a pull request into `main`: the release pull request, from
+  `dev/vX.Y.Z`. Its body becomes the release notes. A pull request does not
+  bump a version, edit release notes or push a tag.
 - Run the repository's own checks (its Makefile or README says how) before you
   push. The required CI checks must pass before anything merges.
 - Pull requests merge with a merge commit, never squashed, so every commit on
   your branch is kept. Tidy them before you ask for a review.
-- Releases belong to the maintainer, who cuts them with
-  [gh-release-flow](https://github.com/mordilloSan/gh-release-flow) from a
-  `dev/vX.Y.Z` branch. A pull request does not bump a version, edit release
-  notes or push a tag.
 
 ## Commit messages
 
