@@ -10,8 +10,10 @@
 # without gets the default list written below.
 #
 # Update the CLI by changing both env values below, taking the linux_amd64
-# digest from https://github.com/codacy/codacy-cli-v2/releases. Callers follow
-# @main, so a change here reaches every repository on its next run.
+# digest from https://github.com/codacy/codacy-cli-v2/releases. Callers pin a
+# release of this repository by its commit, so a change here reaches a
+# repository only after it is released and that repository's weekly Dependabot
+# pull request moves the pin.
 
 name: Codacy scan (shared)
 
