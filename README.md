@@ -128,7 +128,12 @@ gh-release-flow, described in its [README](https://github.com/mordilloSan/gh-rel
   repository already has is kept. They are the licence, the security policy,
   `CODEOWNERS`, the Dependabot block and Codacy caller above, a Check workflow
   that runs `make check` and `make test`, and a `Makefile` whose `check` and
-  `test` have nothing to do yet, so the first pull request passes.
+  `test` have nothing to do yet, so the first pull request passes. The Codacy
+  caller pins the shared workflow with `{{defaults_sha}}` and
+  `{{defaults_tag}}`, which `init` fills with the commit and the tag of the
+  latest release of this repository, so a new repository starts on it. They
+  need gh-release-flow v2.5.0 or later; an older version copies them as they
+  are, and the caller it writes does not run.
 - [`defaults/settings/`](defaults/settings): one request body per GitHub API
   call, each file named after its call; an empty file is a call without a
   body, which turns that feature on. Together they set merge commits only,
